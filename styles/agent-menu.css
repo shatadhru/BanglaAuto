@@ -1,0 +1,50 @@
+/*
+ * ============================================================
+ * নিরাপত্তা নোট (Security Note - styles/agent-menu.css):
+ * ১. শুধু স্ট্যাটিক CSS; কোনো বাহ্যিক রিসোর্স বা স্ক্রিপ্ট নেই।
+ * ২. মেনুর পজিশন ব্রাউজারের CSS Anchor Positioning দিয়ে ঠিক হয় —
+ *    ভিউপোর্টের কিনারায় গেলে নিজে থেকেই উল্টে যায় (JS কোঅর্ডিনেট ছাড়া)।
+ * ৩. prefers-reduced-motion চালু থাকলে অ্যানিমেশন বন্ধ থাকে।
+ * ============================================================
+ */
+
+.agent-menu {
+  margin: 6px 0 0;
+  padding: 6px;
+  width: 288px;
+  max-width: calc(100vw - 32px);
+  border: 1px solid var(--border-faint);
+  border-radius: 12px;
+  background: var(--surface-card);
+  color: var(--ink-solid);
+  box-shadow: var(--shadow-card);
+  inset: auto;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+}
+
+/* অ্যাংকর পজিশনিং সাপোর্ট না থাকলে মেনু স্ক্রিনের মাঝখানে দেখাবে */
+@supports not (position-area: block-end) {
+  .agent-menu {
+    inset: 0;
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-menu {
+    opacity: 0;
+    translate: 0 -4px;
+    transition: opacity 0.15s, translate 0.15s, display 0.15s, overlay 0.15s;
+    transition-behavior: allow-discrete;
+  }
+  .agent-menu:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.1s;
+    @starting-style {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+}

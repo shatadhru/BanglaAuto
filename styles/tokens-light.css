@@ -1,0 +1,81 @@
+/*
+ * ============================================================
+ * নিরাপত্তা নোট (Security Note - tokens-light.css):
+ * ১. এটি শুধু স্ট্যাটিক CSS ভেরিয়েবল ফাইল; এখানে কোনো জাভাস্ক্রিপ্ট,
+ *    বাহ্যিক রিসোর্স বা ইউজার ইনপুট ব্যবহার করা হয়নি।
+ * ২. DESIGN (1).md থেকে নেওয়া আসল display-p3 রঙ ও আলফা মান রাখা হয়েছে,
+ *    যাতে কোনো তৃতীয়-পক্ষের URL থেকে স্টাইল লোড করার ঝুঁকি না থাকে।
+ * ============================================================
+ */
+
+:root {
+  /* মূল ব্যাকগ্রাউন্ড ও সারফেস */
+  --background-base: color(display-p3 0.976471 0.976471 0.976471 / 1);
+  --background-lighter: color(display-p3 0.984314 0.984314 0.984314 / 1);
+  --surface-card: rgb(255, 255, 255);
+  --surface-soft: color(display-p3 0 0 0 / 0.039216);
+  --surface-subtle: color(display-p3 0 0 0 / 0.031373);
+
+  /* বর্ডার স্কেল */
+  --border-faint: color(display-p3 0.929412 0.929412 0.929412 / 1);
+  --border-muted: color(display-p3 0.909804 0.909804 0.909804 / 1);
+  --border-loud: color(display-p3 0.901961 0.901961 0.901961 / 1);
+  --illustrations-muted: color(display-p3 0.901961 0.901961 0.901961 / 1);
+
+  /* টেক্সট ও আইকন আলফা স্কেল */
+  --ink-solid: color(display-p3 0.14902 0.14902 0.14902 / 1);
+  --ink-88: color(display-p3 0.14902 0.14902 0.14902 / 0.878431);
+  --ink-72: color(display-p3 0.14902 0.14902 0.14902 / 0.721569);
+  --ink-64: color(display-p3 0.14902 0.14902 0.14902 / 0.639216);
+  --ink-56: color(display-p3 0.14902 0.14902 0.14902 / 0.560784);
+  --ink-48: color(display-p3 0.14902 0.14902 0.14902 / 0.478431);
+  --ink-32: color(display-p3 0.14902 0.14902 0.14902 / 0.321569);
+  --ink-on-heat: rgba(255, 255, 255, 0.92);
+
+  /* ব্র্যান্ড হিট অরেঞ্জ স্কেল */
+  --heat-100: color(display-p3 0.980392 0.364706 0.098039 / 1);
+  --heat-90: color(display-p3 0.980392 0.364706 0.098039 / 0.9);
+  --heat-48: color(display-p3 0.980392 0.364706 0.098039 / 0.478431);
+  --heat-24: color(display-p3 0.980392 0.364706 0.098039 / 0.239216);
+  --heat-12: color(display-p3 0.980392 0.364706 0.098039 / 0.121569);
+  --heat-8: color(display-p3 0.980392 0.364706 0.098039 / 0.078431);
+  --heat-4: color(display-p3 0.980392 0.364706 0.098039 / 0.039216);
+
+  /* সিমান্টিক অ্যাকসেন্ট ও সহজপাঠ্য টেক্সট রঙ (>= 4.5:1 কনট্রাস্ট) */
+  --accent-forest: color(display-p3 0.258824 0.764706 0.4 / 1);
+  --accent-honey: color(display-p3 0.92549 0.717647 0.188235 / 1);
+  --accent-crimson: color(display-p3 0.921569 0.203922 0.141176 / 1);
+  --accent-bluetron: color(display-p3 0.164706 0.427451 0.984314 / 1);
+  --accent-amethyst: color(display-p3 0.564706 0.380392 1 / 1);
+  --heat-ink: #b83200;
+  --forest-ink: #116630;
+  --honey-ink: #7d5800;
+  --crimson-ink: #b31b12;
+  --bluetron-ink: #1449c4;
+  --amethyst-ink: #5a2fd6;
+
+  /* শ্যাডো (হিট বাটন ও হালকা কার্ড এলিভেশন) */
+  --shadow-heat:
+    color(display-p3 0.9804 0.1127 0.098 / 0.2) 0px -6px 12px 0px inset,
+    color(display-p3 0.9804 0.3647 0.098 / 0.12) 0px 2px 4px 0px,
+    color(display-p3 0.9804 0.3647 0.098 / 0.12) 0px 1px 1px 0px,
+    color(display-p3 0.9804 0.3647 0.098 / 0.16) 0px 0.5px 0.5px 0px,
+    color(display-p3 0.9804 0.3647 0.098 / 0.2) 0px 0.25px 0.25px 0px;
+  --shadow-heat-hover:
+    rgba(250, 93, 25, 0.3) 0px 2px 4px 0px,
+    rgba(255, 139, 0, 0.12) 0px 8px 10px 0px;
+  --shadow-inset-ring: rgba(255, 255, 255, 0.3) 0px 0px 0px 1px inset;
+  --shadow-card: color(display-p3 0 0 0 / 0.039216) 0px 1px 2px 0px;
+
+  /* কর্নার রেডিয়াস ও মোশন */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-pill: 999px;
+  --motion-fast: 0.1s;
+  --motion-base: 0.15s;
+  --motion-normal: 0.2s;
+  --motion-ease: ease;
+}

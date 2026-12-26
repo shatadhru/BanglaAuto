@@ -1,0 +1,37 @@
+/*
+ * ============================================================
+ * নিরাপত্তা নোট (Security Note - styles/shadcn-theme.css):
+ * ১. shadcn ও @efferd/app-shell-5 সাইডবার টোকেনগুলোকে Scalvio AI-এর
+ *    নিজস্ব লাইট/ডার্ক টোকেনের সাথে নিরাপদে ম্যাপ করে।
+ * ২. কোনো বাহ্যিক URL বা স্ক্রিপ্ট নেই।
+ * ============================================================
+ */
+
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+
+:root {
+  --card: var(--surface-card);
+  --card-foreground: var(--ink-solid);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--ink-solid);
+  --primary: var(--heat-100);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--ink-solid);
+  --muted: var(--background-lighter);
+  --muted-foreground: var(--ink-64);
+  --accent: var(--surface-soft);
+  --accent-foreground: var(--ink-solid);
+  --destructive: var(--accent-crimson);
+  --border: var(--border-faint);
+  --input: var(--border-faint);
+  --ring: var(--heat-48);
+  --sidebar: var(--surface-card);
+  --sidebar-foreground: var(--ink-88);
+  --sidebar-primary: var(--heat-100);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-soft);
+  --sidebar-accent-foreground: var(--ink-solid);
+  --sidebar-border: var(--border-faint);
+  --sidebar-ring: var(--heat-48);
+}
