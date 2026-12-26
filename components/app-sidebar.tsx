@@ -24,7 +24,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 
 export function AppSidebar({ pathname, role }: { pathname?: string; role: "user" | "admin" }) {
@@ -33,7 +32,7 @@ export function AppSidebar({ pathname, role }: { pathname?: string; role: "user"
   const visibleGroups = navGroups.filter((group) => !group.adminOnly || role === "admin");
 
   return (
-    <Sidebar collapsible="offcanvas" variant="sidebar" className="*:data-[slot=sidebar-inner]:bg-sidebar">
+    <Sidebar collapsible="offcanvas" variant="sidebar" className="group-data-[side=left]:border-r-0 *:data-[slot=sidebar-inner]:bg-sidebar">
       <SidebarHeader className="h-(--app-header-height,3rem) flex-row items-center justify-between">
         <Link href="/" className="flex items-center gap-2 px-2">
           <span className="flex h-6 w-6 items-center justify-center rounded-[6px] bg-[var(--heat-12)] text-[var(--heat-100)]">
@@ -62,12 +61,9 @@ export function AppSidebar({ pathname, role }: { pathname?: string; role: "user"
           </SidebarGroup>
         ))}
       </SidebarContent>
-      <SidebarFooter className="px-3">
-        <div className="border-t border-[var(--border-faint)] pt-3 pb-2">
-          <ThemeToggle />
-        </div>
+      <SidebarFooter className="p-3">
+        <ThemeToggle />
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   );
 }

@@ -26,7 +26,7 @@ export function AppHeader({
   const activeItem = navLinks.find((item) => item.path === pathname);
 
   return (
-    <header className="sticky top-0 z-50 flex h-(--app-header-height) w-full shrink-0 items-center justify-between gap-2 border-b bg-background px-4 md:px-6">
+    <header className="sticky top-0 z-50 flex h-(--app-header-height) w-full shrink-0 items-center justify-between gap-2 bg-background/90 px-4 backdrop-blur-sm md:px-6">
       <div className="flex items-center gap-3">
         <CustomTrigger place="navbar" />
         <Breadcrumb>

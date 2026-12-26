@@ -17,7 +17,8 @@
 - `lib/canvas/heat-matrix-engine.ts` — Firecrawl/Magic UI স্টাইলের 2D Canvas ফ্লিকারিং ডট ও মাউস হিট-ট্রেইল ইঞ্জিন।
 - `lib/i18n/messages.ts` — বাংলা (`bn`) ও ইংরেজি (`en`) অনুবাদের মূল স্ট্যাটিক ডিকশনারি।
 - `lib/i18n/hero-messages.ts` — Scalvio AI হিরো সেকশনের বাংলা ও ইংরেজি টেক্সট।
-- `lib/i18n/features-messages.ts` — সেকশন ২ ফিচারগুলোর বাংলা ও ইংরেজি টেক্সট।
+- `lib/i18n/landing-sections.ts` — ইন্টারেক্টিভ সক্ষমতা, ক্রেডিট প্রাইসিং, ফাইনাল CTA ও ফুটারের সম্পূর্ণ বাংলা-ইংরেজি টেক্সট।
+- `lib/i18n/omnichannel-data.ts` — ৯টি অমনিচ্যানেল ইন্টিগ্রেশন নোডের অফিশিয়াল লোগো পাথ, সৎ স্ট্যাটাস ও বাংলা-ইংরেজি বিবরণ।
 - `lib/realtime/chat-types.ts` — Supabase Realtime চ্যাটের টাইপ, নিরাপদ চ্যানেল নাম তৈরি ও মেসেজ দৈর্ঘ্য যাচাই।
 - `lib/realtime/chat-channel.ts` — Supabase Realtime Broadcast চ্যানেল খোলা, সাবস্ক্রাইব ও বন্ধ করার হেল্পার।
 
@@ -34,13 +35,12 @@
 ## ডিজাইন সিস্টেম ও স্টাইল (`styles/`, `app/`)
 - `styles/tokens-light.css` — `DESIGN (1).md` থেকে নেওয়া আসল Light Mode Display-P3 CSS টোকেন।
 - `styles/tokens-dark.css` — `DESIGNDarkmood.md` থেকে নেওয়া আসল Dark Mode Display-P3 CSS টোকেন।
-- `styles/agent-menu.css` — AI এজেন্ট ড্রপডাউনের CSS Anchor Positioning ও নরম খোলা-বন্ধ অ্যানিমেশন।
-- `styles/hero-motion.css` — অ্যানিমেটেড আন্ডারলাইন সুইপ, নেভ লিংক আন্ডারলাইন ও চলমান আইকন স্ট্রিপ (Pure CSS)।
-- `app/globals.css` — Tailwind v4 ও লাইট/ডার্ক টোকেন যুক্ত করে; `Instrument Sans` + `Hind Siliguri` ফন্ট ও reduced-motion সাপোর্ট রাখে।
+- `app/globals.css` — Tailwind v4, স্ট্যান্ডার্ড shadcn থিম টোকেন, `content-visibility` ও reduced-motion সাপোর্ট রাখে।
 - `app/layout.tsx` — `Instrument Sans` ও বাংলা ফন্ট `Hind_Siliguri` লোড করে (কোনো Monospace ফন্ট নেই)।
 - `app/page.tsx` — হোমপেজ রুট।
 - `app/design-system/page.tsx` — ডিজাইন সিস্টেম শোকেস পেজ।
-- `public/logos/` — Claude, ChatGPT, Gemini ও Cursor-এর আসল অফিশিয়াল আইকন PNG।
+- `public/logos/` — Claude, ChatGPT/OpenAI, Gemini, Cursor PNG এবং অফিশিয়াল WhatsApp, Messenger, Instagram, Telegram, Facebook SVG লোগো।
+- `components/omnichannel/` — `OmnichannelSection`, `DesktopConstellation`, `MobileHubFlow`, `IntegrationDetailPanel`, `IntegrationLogo` (লাইভ অ্যানিমেটেড অমনিচ্যানেল ইন্টিগ্রেশন শোকেস)।
 
 ## হিরো, ফিচার ও UI কম্পোনেন্ট (`components/`)
 - `components/home/HomeContent.tsx` — Scalvio AI হিরো ও আর্কিটেকচারাল ফিচার সেকশনের মূল কনটেইনার।
@@ -57,9 +57,10 @@
 - `components/hero/WorkspaceBeam.tsx` — `motion/react` দিয়ে তৈরি অ্যানিমেটেড SVG রাউটিং পালস বিম।
 - `components/hero/HeroPreviewPeek.tsx` — ইন্টারেক্টিভ ২-কলাম ফ্লাশ লাইভ ওয়ার্কস্পেস (`motion` ট্যাব সুইচারসহ)।
 - `components/hero/FloatingWidgetDemo.tsx` — ডান নিচে ভাসমান চ্যাট উইজেট প্রিভিউ বাটন।
-- `components/features/FeatureVisuals.tsx` — সেকশন ২ প্যানেলগুলোর আসল স্কেল UI ভিজ্যুয়াল।
-- `components/features/ServiceCell.tsx` — রিইউজেবল সার্ভিস সেল (অ্যানিমেটেড আইকন, ব্যাজ, কপি ও ভিজ্যুয়াল)।
-- `components/features/FeaturesSection.tsx` — ফ্লাশ ১px সিম আর্কিটেকচারাল সার্ভিস সেকশন (চলমান ডিভাইডার লাইন ও অ্যানিমেটেড আইকনসহ)।
+- `components/features/CapabilityPanels.tsx` — ৪টি ইন্টারেক্টিভ প্রোডাক্ট প্যানেল (ক্যাটালগ ম্যাচ, ফ্রি লাইভ চ্যাট হ্যান্ডওভার, মোবাইল অর্ডার ইনবক্স ও ১-লাইন এমবেড কপি)।
+- `components/features/FeaturesSection.tsx` — অ্যাক্সেসিবল ট্যাব রেলসহ ইন্টারেক্টিভ প্রোডাক্ট সক্ষমতা শোকেস (`#features`)।
+- `components/landing/PricingSection.tsx` — ডার্ক কনট্রাস্ট আর্কিটেকচারাল ক্রেডিট ক্যালকুলেটর, Fast/Smart/Pro টিয়ার, BYOK ও বিকাশ রিনিউয়াল সেকশন (`#pricing`)।
+- `components/landing/LandingFooter.tsx` — ফাইনাল CTA ব্যান্ড ও ক্লিন আর্কিটেকচারাল ফুটার।
 - `components/i18n/LanguageContext.tsx` ও `LanguageToggle.tsx` — বাংলা ও ইংরেজি ভাষা সুইচার।
 - `components/theme/ThemeToggle.tsx` — লাইট ও ডার্ক থিম সুইচার।
 - `components/ui/` — `AppButton`, `ButtonLoader` (সব বাটনের অ্যানিমেটেড লোডার), `SurfaceCard`, `StatusBadge`, `TextField`, `CreditMeter`, `AnimatedServiceIcons`, `AnimatedDividerLine`।

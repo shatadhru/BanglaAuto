@@ -1,18 +1,43 @@
 /*
  * ============================================================
  * নিরাপত্তা নোট (Security Note - globals.css):
- * ১. কোনো বাহ্যিক CSS CDN বা অবিশ্বস্ত @import ব্যবহার করা হয়নি।
- * ২. সব ডিজাইন ও shadcn টোকেন লোকাল styles/ ফোল্ডার থেকে লোড হয়।
- * ৩. prefers-reduced-motion চালু থাকলে অ্যানিমেশন শান্ত থাকে।
+ * ১. কোনো বাহ্যিক CSS CDN বা অবিশ্বস্ত @import নেই।
+ * ২. স্ট্যান্ডার্ড shadcn থিম ও লাইট/ডার্ক টোকেন এখানে যুক্ত।
  * ============================================================
  */
 
 @import "tailwindcss";
 @import "../styles/tokens-light.css";
 @import "../styles/tokens-dark.css";
-@import "../styles/shadcn-theme.css";
-@import "../styles/agent-menu.css";
-@import "../styles/hero-motion.css";
+
+@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+
+:root {
+  --card: var(--surface-card);
+  --card-foreground: var(--ink-solid);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--ink-solid);
+  --primary: var(--heat-100);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-soft);
+  --secondary-foreground: var(--ink-solid);
+  --muted: var(--background-lighter);
+  --muted-foreground: var(--ink-64);
+  --accent: var(--surface-soft);
+  --accent-foreground: var(--ink-solid);
+  --destructive: var(--accent-crimson);
+  --border: var(--border-faint);
+  --input: var(--border-faint);
+  --ring: var(--heat-48);
+  --sidebar: var(--surface-card);
+  --sidebar-foreground: var(--ink-88);
+  --sidebar-primary: var(--heat-100);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface-soft);
+  --sidebar-accent-foreground: var(--ink-solid);
+  --sidebar-border: var(--border-faint);
+  --sidebar-ring: var(--heat-48);
+}
 
 @theme inline {
   --color-background: var(--background-base);
@@ -29,6 +54,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -43,21 +69,57 @@
   --font-sans: var(--font-instrument-sans), var(--font-hind-siliguri), system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-
-body {
-  background-color: var(--background-base);
-  color: var(--ink-solid);
-  caret-color: var(--heat-100);
-  font-family: var(--font-instrument-sans), var(--font-hind-siliguri), system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 20px;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-sm leading-5;
+    caret-color: var(--heat-100);
+  }
 }
 
 ::selection { background-color: var(--heat-12); color: var(--ink-solid); }
-#features, #workspace { scroll-margin-top: 72px; }
+#features, #workspace, #pricing, #integrations { scroll-margin-top: 72px; }
+
+/* ভাঁজের নিচের বড় সেকশনগুলোর রেন্ডারিং অপটিমাইজেশন (Modern Web Guidance) */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 620px;
+}
+
+/* হিরো ও অমনিচ্যানেল সেকশনের হালকা CSS অ্যানিমেশন — শুধু no-preference মোডে চালু */
+@keyframes heroMarqueeRun { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@keyframes underlineSweep { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+@keyframes omniBeamFlow { from { stroke-dashoffset: 32; } to { stroke-dashoffset: 0; } }
+@keyframes omniBeamReverse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 32; } }
+@keyframes omniNodeFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
+@keyframes omniHubPulse { 0% { transform: scale(0.92); opacity: 0.55; } 70% { transform: scale(1.28); opacity: 0; } 100% { transform: scale(1.28); opacity: 0; } }
+@keyframes omniOrbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes omniSignalPing { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+
+.hero-marquee-track { display: flex; width: max-content; }
+.hero-link-underline { position: relative; }
+.hero-link-underline::after { content: ""; position: absolute; inset: auto 0 -2px; height: 1.5px; background: var(--heat-100); transform: scaleX(0); transform-origin: right; }
+.hero-link-underline:hover::after { transform: scaleX(1); transform-origin: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-marquee-track { will-change: transform; animation: heroMarqueeRun 26s linear infinite; }
+  .hero-marquee-wrap:hover .hero-marquee-track { animation-play-state: paused; }
+  .hero-underline-bar { animation: underlineSweep 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .hero-link-underline::after { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+  .omni-beam-inbound { animation: omniBeamFlow 1.6s linear infinite; }
+  .omni-beam-outbound { animation: omniBeamReverse 2.1s linear infinite; }
+  .omni-node-float { animation: omniNodeFloat 5.2s ease-in-out infinite; }
+  .omni-hub-ring { animation: omniHubPulse 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .omni-hub-ring-delayed { animation: omniHubPulse 3.2s cubic-bezier(0.16, 1, 0.3, 1) 1.6s infinite; }
+  .omni-orbit { animation: omniOrbitSpin 28s linear infinite; }
+  .omni-signal-ring { animation: omniSignalPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

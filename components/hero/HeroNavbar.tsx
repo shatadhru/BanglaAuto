@@ -32,8 +32,14 @@ export function HeroNavbar() {
         </Link>
 
         <nav className="hidden items-center gap-6 text-[13px] font-medium text-[var(--ink-72)] md:flex">
+          <a href="#integrations" className="hero-link-underline py-1.5 transition hover:text-[var(--ink-solid)]">
+            {copy.navIntegrations}
+          </a>
           <a href="#features" className="hero-link-underline py-1.5 transition hover:text-[var(--ink-solid)]">
             {copy.navFeatures}
+          </a>
+          <a href="#pricing" className="hero-link-underline py-1.5 transition hover:text-[var(--ink-solid)]">
+            {copy.navPricing}
           </a>
           <Link href="/design-system" className="hero-link-underline py-1.5 transition hover:text-[var(--ink-solid)]">
             {copy.navDesign}

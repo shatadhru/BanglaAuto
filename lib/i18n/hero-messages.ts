@@ -11,7 +11,9 @@ import type { AppLanguage } from "@/lib/i18n/messages";
 
 export const heroMessages = {
   bn: {
+    navIntegrations: "ইন্টিগ্রেশন",
     navFeatures: "ফিচার",
+    navPricing: "প্ল্যান ও ক্রেডিট",
     navDesign: "ডিজাইন সিস্টেম",
     navDashboard: "ড্যাশবোর্ড",
     headlineStart: "আপনার অনলাইন শপের সেলস বাড়াতে",
@@ -32,7 +34,9 @@ export const heroMessages = {
     widgetGreeting: "আসসালামু আলাইকুম! প্রোডাক্টের দাম, স্টক বা অর্ডার নিয়ে প্রশ্ন করুন।",
   },
   en: {
+    navIntegrations: "Integrations",
     navFeatures: "Features",
+    navPricing: "Pricing",
     navDesign: "Design System",
     navDashboard: "Dashboard",
     headlineStart: "Turn every shop chat into sales with",

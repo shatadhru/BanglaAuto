@@ -1,9 +1,8 @@
 /*
  * ============================================================
  * নিরাপত্তা নোট (Security Note - HomeContent.tsx):
- * ১. শুধু হিরো ও আর্কিটেকচারাল ফিচার সেকশনের সমন্বয় করে; এখানে কোনো
- *    সিক্রেট বা সরাসরি ডেটাবেস কুয়েরি নেই।
- * ২. প্রতিটি সেকশন আলাদা কম্পোনেন্টে ভাগ করা হয়েছে (<= ১০০ লাইন)।
+ * ১. হিরো ওয়ার্কস্পেস, ইন্টারেক্টিভ সক্ষমতা, ক্রেডিট প্রাইসিং ও ফুটারের
+ *    সমন্বয় করে; কোনো সিক্রেট বা সরাসরি ডেটাবেস কুয়েরি নেই।
  * ============================================================
  */
 
@@ -14,12 +13,15 @@ import { HeroGridBackdrop } from "@/components/hero/HeroGridBackdrop";
 import { HeroHeadline } from "@/components/hero/HeroHeadline";
 import { HeroNavbar } from "@/components/hero/HeroNavbar";
 import { HeroPreviewPeek } from "@/components/hero/HeroPreviewPeek";
+import { LandingFooter } from "@/components/landing/LandingFooter";
+import { PricingSection } from "@/components/landing/PricingSection";
+import { OmnichannelSection } from "@/components/omnichannel/OmnichannelSection";
 
 export function HomeContent() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background-base)]">
       <HeroNavbar />
-      <main className="flex flex-1 flex-col pb-20 sm:pb-16">
+      <main className="flex flex-1 flex-col">
         <section className="relative mx-auto flex w-full max-w-[1144px] flex-col justify-between overflow-hidden border-x border-[var(--border-faint)] pt-12 sm:pt-20">
           <HeroGridBackdrop />
           <div className="px-4 sm:px-8">
@@ -27,7 +29,10 @@ export function HomeContent() {
           </div>
           <HeroPreviewPeek />
         </section>
+        <OmnichannelSection />
         <FeaturesSection />
+        <PricingSection />
+        <LandingFooter />
       </main>
     </div>
   );
